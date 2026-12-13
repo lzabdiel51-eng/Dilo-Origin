@@ -35,9 +35,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - name: Prepara el índice CDN de CocoaPods
-        run: pod repo add-cdn trunk https://cdn.cocoapods.org/ || pod repo list
-      - run: pod install --repo-update
+      - name: Usa la versión de CocoaPods de la Mac de referencia
+        run: gem install cocoapods -v 1.16.2 --no-document
+      - run: pod _1.16.2_ install --repo-update
         working-directory: ios
       - name: Conserva lockfile recalculado
         uses: actions/upload-artifact@v4
@@ -45,6 +45,6 @@ jobs:
           name: ios-podfile-lock
           path: ios/Podfile.lock
           retention-days: 7
-      - run: pod install --deployment
+      - run: pod _1.16.2_ install --deployment
         working-directory: ios
       - run: xcodebuild -workspace ios/Dilo.xcworkspace -scheme Dilo -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
