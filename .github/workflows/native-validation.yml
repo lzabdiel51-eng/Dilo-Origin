@@ -35,6 +35,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: pod install
+        working-directory: ios
+      - name: Conserva lockfile recalculado
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-podfile-lock
+          path: ios/Podfile.lock
+          retention-days: 7
       - run: pod install --deployment
         working-directory: ios
       - run: xcodebuild -workspace ios/Dilo.xcworkspace -scheme Dilo -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
