@@ -81,3 +81,16 @@ Antes de enviar la app a revisión, confirma la identidad y el domicilio del res
 El catálogo externo de ARASAAC utiliza una lista de identificadores revisada a partir de metadatos en español, inglés, francés y portugués, además de un control de categorías y alias en tiempo de ejecución. El filtro excluye contenido explícito, sustancias, apuestas y armas; no altera las fotos, palabras o tableros personalizados por el usuario. Los índices descargados antes del filtro deberán descargarse de nuevo; las imágenes ya guardadas se reutilizan. Los identificadores nuevos o actualizados después de la fecha de revisión no aparecen hasta actualizar la política. Esta revisión de metadatos no es una clasificación visual individual.
 
 Para mantener la política, descarga las cuatro respuestas de `https://api.arasaac.org/v1/pictograms/all/{idioma}` como `arasaac-{idioma}.json`, ejecuta `python3 scripts/generate-catalog-policy.py RUTA`, revisa los cambios y corre `node scripts/test-catalog-policy.cjs RUTA`. Actualiza también `CATALOG_POLICY_VERSION` al cambiar la política para regenerar los índices.
+
+## Desarrollo desde el repositorio (iOS y Android)
+
+El repositorio público de Dilo incluye los proyectos nativos `ios/` y `android/`, junto con el módulo de voz. No incluye archivos de firma, dependencias instaladas, cachés, archivos XCArchive ni AAB.
+
+Después de clonar, instala dependencias con `npm ci` usando una versión de Node admitida por `package.json`. Ejecuta `npm run typecheck`.
+
+- iOS: en macOS instala Xcode y CocoaPods; ejecuta `cd ios && pod install && cd ..`; abre `ios/Dilo.xcworkspace`. Selecciona el equipo de firma autorizado de Dilo para distribuir. Conserva `com.caza.dilo` y aumenta el build para cada envío a TestFlight/App Store. No ejecutes `expo prebuild --clean` sobre cambios nativos sin una revisión previa.
+- Android: configura ANDROID_HOME (en la Mac de desarrollo: `$HOME/Library/Android/sdk`) y un JDK compatible. Desde `android/`, usa `./gradlew :app:assembleDebug` para pruebas o `./gradlew :app:bundleRelease` para producir el AAB sin firma. Firma el AAB con la llave de carga registrada en Google Play mediante el procedimiento autorizado, sin publicar contraseñas ni llaves. Conserva `com.caza.dilo` y aumenta versionCode para cada envío.
+- Para mantener versiones, sincroniza cambios en los proyectos nativos, `app.json` y dependencias. Etiqueta en Git cada versión aprobada y archiva los binarios y símbolos de depuración en el almacenamiento privado de distribución. Las claves no forman parte de Git.
+- Las configuraciones de referencia al momento de esta migración son iOS 0.1.0 (build 6) y Android 0.1.0 (versionCode 5). No representan una nueva publicación.
+
+Los archivos de proyecto, esquemas compartidos, Podfile.lock y Gradle wrapper deben mantenerse versionados. No guardes contraseñas de firma en Gradle, scripts o documentación.
