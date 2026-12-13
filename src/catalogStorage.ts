@@ -1,5 +1,6 @@
 import { Directory, File, Paths } from 'expo-file-system';
 import type { Language } from './languages';
+import { CATALOG_POLICY_VERSION } from './catalogPolicy';
 
 export type CatalogScope = 'essential' | 'complete';
 export type IndexedPictogram = {
@@ -24,7 +25,10 @@ export function localCatalog(language: Language) {
   if (cached) return cached;
   const index = new File(catalogDirectory, `${language}.json`);
   if (!index.exists) return Promise.resolve(null);
-  const reading = index.text().then((data) => JSON.parse(data) as CatalogIndex).catch(() => {
+  const reading = index.text().then((data) => {
+    const saved = JSON.parse(data) as CatalogIndex & { policyVersion?: number };
+    return saved.policyVersion === CATALOG_POLICY_VERSION && Array.isArray(saved.entries) ? saved : null;
+  }).catch(() => {
     localIndexes.delete(language);
     return null;
   });
@@ -33,7 +37,7 @@ export function localCatalog(language: Language) {
 }
 
 export async function storeLocalCatalog(language: Language, index: CatalogIndex) {
-  const contents = JSON.stringify(index);
+  const contents = JSON.stringify({ ...index, policyVersion: CATALOG_POLICY_VERSION });
   await writeCatalogFile(new File(catalogDirectory, `${language}.json`), contents);
   localIndexes.set(language, Promise.resolve(index));
 }

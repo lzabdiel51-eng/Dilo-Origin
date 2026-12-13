@@ -75,3 +75,9 @@ El sitio está en `web/` y no requiere una compilación. Para revisarlo localmen
 Para [Cloudflare Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/), selecciona la carpeta `web/` como raíz de publicación. Si usas integración Git, define `web` como directorio de salida y deja vacío el comando de compilación. Las rutas son `/`, `/aviso-de-privacidad/` y `/condiciones-de-uso/`. La sección de soporte está en `/#soporte`.
 
 Antes de enviar la app a revisión, confirma la identidad y el domicilio del responsable, activa el contacto de soporte y privacidad, incorpora el procedimiento ARCO y aprueba los textos y su fecha de vigencia. Una vez publicado el sitio, enlaza el Aviso de Privacidad desde la app y registra la URL en App Store Connect y Play Console.
+
+## Catálogo para todas las edades
+
+El catálogo externo de ARASAAC utiliza una lista de identificadores revisada a partir de metadatos en español, inglés, francés y portugués, además de un control de categorías y alias en tiempo de ejecución. El filtro excluye contenido explícito, sustancias, apuestas y armas; no altera las fotos, palabras o tableros personalizados por el usuario. Los índices descargados antes del filtro deberán descargarse de nuevo; las imágenes ya guardadas se reutilizan. Los identificadores nuevos o actualizados después de la fecha de revisión no aparecen hasta actualizar la política. Esta revisión de metadatos no es una clasificación visual individual.
+
+Para mantener la política, descarga las cuatro respuestas de `https://api.arasaac.org/v1/pictograms/all/{idioma}` como `arasaac-{idioma}.json`, ejecuta `python3 scripts/generate-catalog-policy.py RUTA`, revisa los cambios y corre `node scripts/test-catalog-policy.cjs RUTA`. Actualiza también `CATALOG_POLICY_VERSION` al cambiar la política para regenerar los índices.

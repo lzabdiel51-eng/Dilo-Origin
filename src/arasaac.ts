@@ -1,6 +1,7 @@
 import type { Language } from './languages';
 import { localCatalog, type IndexedPictogram } from './catalogStorage';
 import type { PictogramColors } from './pictogramColors';
+import { isAllowedEntry, isAllowedLabel, normalizedLabel, type ApiEntry } from './catalogPolicy';
 
 const api = 'https://api.arasaac.org/v1/pictograms';
 
@@ -17,16 +18,6 @@ export class ArasaacImageError extends Error {
     super(`ARASAAC respondió ${status}`);
   }
 }
-
-type ApiEntry = {
-  _id?: unknown;
-  keywords?: { keyword?: unknown }[];
-  sex?: boolean;
-  violence?: boolean;
-  aac?: boolean;
-  skin?: boolean;
-  hair?: boolean;
-};
 
 export function pictogramUrl(id: number) {
   return `https://static.arasaac.org/pictograms/${id}/${id}_500.png`;
@@ -47,7 +38,7 @@ async function withTimeout<T>(request: (signal: AbortSignal) => Promise<T>, dura
 }
 
 export function normalizePictogramName(value: string, language: Language) {
-  return value.trim().toLocaleLowerCase(language).normalize('NFD').replace(/\p{M}/gu, '');
+  return normalizedLabel(value, language);
 }
 
 const fullCatalogs = new Map<Language, Promise<IndexedPictogram[]>>();
@@ -63,10 +54,10 @@ export async function loadRemoteCatalog(language: Language, cancellation?: Abort
     for (const entry of entries as (ApiEntry | null)[]) {
       const id = entry?._id;
       if (typeof id !== 'number' || !Number.isSafeInteger(id) || id <= 0 ||
-          entry?.sex === true || entry?.violence === true || !Array.isArray(entry?.keywords)) continue;
+          !isAllowedEntry(entry) || !Array.isArray(entry?.keywords)) continue;
       const labels = entry.keywords.flatMap((item) => {
         const label = typeof item?.keyword === 'string' ? item.keyword.trim() : '';
-        return label ? [{ label, normalized: normalizePictogramName(label, language) }] : [];
+        return label && isAllowedLabel(label, language) ? [{ label, normalized: normalizePictogramName(label, language) }] : [];
       });
       if (labels.length) index.push({
         id, labels, essential: entry.aac === true, skin: entry.skin === true, hair: entry.hair === true,
