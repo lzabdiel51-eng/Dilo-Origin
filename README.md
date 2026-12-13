@@ -67,3 +67,11 @@ Para comprobar la transferencia, guarda un pictograma en dos categorías. Cámbi
 Para comprobar las frases, selecciona diez tarjetas, recorre la tira, quita una y reprodúcela desde el principio. Después de reproducir las palabras, vuelve a abrir Dilo en modo avión y repite la prueba. Gira un iPhone o iPad con el bloqueo de orientación desactivado y verifica que el tablero y la tira conservan la selección.
 
 Para comprobar el catálogo, termina u omite la selección en la primera apertura y vuelve a abrirla desde **Personalizar**. Descarga el vocabulario esencial para dos idiomas, pausa y continúa. En modo avión, busca un pictograma que aún no esté en el tablero, agrégalo y úsalo también como imagen de categoría. Elimina luego el catálogo y comprueba que ambos usos se conservan.
+
+## Sitio web
+
+El sitio está en `web/` y no requiere una compilación. Para revisarlo localmente, ejecuta `python3 -m http.server 8080 --directory web` y abre <http://localhost:8080/>.
+
+Para [Cloudflare Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/), selecciona la carpeta `web/` como raíz de publicación. Si usas integración Git, define `web` como directorio de salida y deja vacío el comando de compilación. Las rutas son `/`, `/aviso-de-privacidad/` y `/condiciones-de-uso/`. La sección de soporte está en `/#soporte`.
+
+Antes de enviar la app a revisión, confirma la identidad y el domicilio del responsable, activa el contacto de soporte y privacidad, incorpora el procedimiento ARCO y aprueba los textos y su fecha de vigencia. Una vez publicado el sitio, enlaza el Aviso de Privacidad desde la app y registra la URL en App Store Connect y Play Console.

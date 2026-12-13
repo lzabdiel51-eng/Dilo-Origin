@@ -11,13 +11,14 @@
     "orientation": "default",
     "userInterfaceStyle": "light",
     "ios": {
-      "bundleIdentifier": "com.zabdielvillalobos.dilo",
-      "buildNumber": "3",
+      "bundleIdentifier": "com.caza.dilo",
+      "buildNumber": "4",
       "supportsTablet": true,
       "requireFullScreen": false
     },
     "android": {
-      "package": "com.zabdielvillalobos.dilo",
+      "package": "com.caza.dilo",
+      "versionCode": 3,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icons/dilo-foreground.png",
         "monochromeImage": "./assets/icons/dilo-foreground.png",

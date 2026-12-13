@@ -164,6 +164,7 @@ function Dilo() {
       setPhrase((current) => current.items.length >= MAX_PHRASE_PICTOGRAMS ? current : {
         items: [...current.items, card], selectedIndex: current.items.length,
       });
+      void say([card.label], language);
       return;
     }
     setSelected(card);
@@ -513,7 +514,7 @@ function Dilo() {
       {categoryForm && <NewCategory language={language} onSave={createCategory} onClose={() => setCategoryForm(false)} />}
       {catalogSettings.open && <CatalogSettings state={catalogSettings} language={language} onLanguages={() => navigate('languages')} />}
       {!searching && <View style={styles.footer}>
-        <Pressable accessibilityRole="button" accessibilityHint="Abre los créditos y la licencia"
+        <Pressable accessibilityRole="button" accessibilityHint="Abre los créditos, la licencia y el aviso de privacidad"
           onPress={() => { stopSpeech(); setCreditsOpen(true); }} style={styles.creditButton}>
           <Icon name="information-outline" size={19} />
           <Text style={styles.footerText}>{arasaac.credit}</Text>
@@ -552,6 +553,7 @@ function Credits({ onClose }: { onClose: () => void }) {
       <Action icon="open-in-new" label="Visitar ARASAAC" onPress={() => open(arasaac.home)} />
       <Action icon="open-in-new" label="Condiciones de uso de ARASAAC" onPress={() => open(arasaac.terms)} />
       <Action icon="open-in-new" label="Licencia Creative Commons BY-NC-SA" onPress={() => open(arasaac.license)} />
+      <Action icon="open-in-new" label="Aviso de privacidad de Dilo" onPress={() => open('https://diloapp.com.mx/aviso-de-privacidad/')} />
       {linkError && <Text accessibilityLiveRegion="polite" style={shared.muted}>No se pudo abrir el enlace.</Text>}
     </ScrollView>
   );
