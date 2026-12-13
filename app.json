@@ -12,13 +12,13 @@
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.caza.dilo",
-      "buildNumber": "5",
+      "buildNumber": "6",
       "supportsTablet": true,
       "requireFullScreen": false
     },
     "android": {
       "package": "com.caza.dilo",
-      "versionCode": 4,
+      "versionCode": 5,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icons/dilo-foreground.png",
         "monochromeImage": "./assets/icons/dilo-foreground.png",
